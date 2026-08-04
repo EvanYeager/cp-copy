@@ -18,14 +18,15 @@ int main(int argc, char* argv[]) {
   }
 
   char* buffer[MEMSIZE];
-  int bytesRead;
   struct stat fileStats;
   stat(argv[1], &fileStats);
   int sourcefd = open(argv[1], O_RDONLY);
-  bytesRead = read(sourcefd, buffer, MEMSIZE);
 
   int targetfd = creat(argv[2], fileStats.st_mode);
-  write(targetfd, buffer, bytesRead);
+  int bytesRead;
+  while ((bytesRead = read(sourcefd, buffer, MEMSIZE))) {
+    write(targetfd, buffer, bytesRead);
+  }
   
   return 0;
 }
